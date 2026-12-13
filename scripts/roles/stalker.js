@@ -145,7 +145,7 @@ export class StalkerRole extends Role {
                     let invisDuration = ScoreboardManager.getTrackedObjective("role_settings.stalker.invisibility_action_duration");
                     let invisEnabledMessage = invisEnabled ? " You can turn invisible for " + invisDuration + " seconds by using your ability during stalk." : "";
                     pl.sendMessage("§jThe stalk has begun... you have " + stalkDuration + " seconds of stalk time." + invisEnabledMessage);
-                    targetPlayer.sendMessage("§j§oYou feel as though someone is following you.");
+                    targetPlayer.sendMessage("§j§oYou feel as though someone is following you. You still may not speak.");
                     targetPlayer.addEffect("minecraft:darkness", (stalkDuration - 1) * 20);
                     targetPlayer.addEffect("minecraft:slowness", (stalkDuration - 1) * 20, {amplifier: 1});
                     SoundManager.playSoundEffect([targetPlayer], SoundEffectType.STALKER_START);

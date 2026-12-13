@@ -88,7 +88,7 @@ export class LogManager {
         let arrayToSave = [];
         let minIndex = 0;
         if (LogManager.gameLogs.length > 0) {
-            minIndex = LogManager.gameLogs.length - 4;
+            minIndex = LogManager.gameLogs.length - 1;
         }
         for (let i = minIndex; i < LogManager.gameLogs.length; i++) {
             let log = LogManager.gameLogs[i];

@@ -126,7 +126,7 @@ world.beforeEvents.chatSend.subscribe(async (event) => {
             }
             return;
         case "!version":
-            player.sendMessage("Current UMM Version is §lv1.0.1");
+            player.sendMessage("Current UMM Version is §lv1.0.2");
             return;
         case "!dev-music":
             if (PlayerHandler.getWorldOwner().id != player.id) {
@@ -735,11 +735,17 @@ world.afterEvents.buttonPush.subscribe(async (event) => {
                 updateDispenserCount(0);
             });
         }
-        else {
-            updateDispenserCount(-1);
-        }
     }
-    else {
+    let dispenserX = ScoreboardManager.getTrackedObjective("book_dispenser.x");
+    let dispenserY = ScoreboardManager.getTrackedObjective("book_dispenser.y");
+    let dispenserZ = ScoreboardManager.getTrackedObjective("book_dispenser.z");
+    let dispenserDim = ScoreboardManager.getTrackedObjective("book_dispenser.dim");
+    let dispenserBlock = world.getDimension(dimensionIDToString(dispenserDim)).getBlock({ x: dispenserX, y: dispenserY, z: dispenserZ });
+    
+    let distance = PlayerHandler.distanceBetweenLocations(event.block.location, dispenserBlock.location);
+    // world.sendMessage("Checking if button is near dispenser; distance is " + distance);
+    if (event.dimension.id == dispenserBlock.dimension.id && distance <= 2) {
+        // world.sendMessage("Pressed a button near the dispenser")
         updateDispenserCount(-1);
     }
 

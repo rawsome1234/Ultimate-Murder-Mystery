@@ -277,7 +277,7 @@ export class GhostWriterRole extends MurdererRole {
             }
 
             let targetPlayers = world.getAllPlayers().filter((pl) => {
-                return pl.id != player.id && !DeathHandler.consideredDead(pl) && GhostWriterRole.getTaskID(pl) < 0 && RoleManager.getPlayerRole(pl).getAlignment() != RoleAlignment.MURDERER;
+                return pl.id != player.id && !pl.hasTag("dead") && GhostWriterRole.getTaskID(pl) < 0 && RoleManager.getPlayerRole(pl).getAlignment() != RoleAlignment.MURDERER;
             });
             if (targetPlayers.length < 1) {
                 player.sendMessage("There's no players to give tasks!");

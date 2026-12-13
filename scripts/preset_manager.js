@@ -362,6 +362,9 @@ export class PresetManager {
                 this.loadPaths(value, keyPath + ".");
             }
             else {
+                if (typeof(value) == typeof(true)) {
+                    value = value ? 1 : 0;
+                }
                 let objectiveName = keyPath;
                 // world.getAllPlayers().forEach((pl) => pl.sendMessage("Setting objective " + objectiveName + " to " + JSON.stringify(value)));
                 ScoreboardManager.setTrackedObjective(objectiveName, value);
